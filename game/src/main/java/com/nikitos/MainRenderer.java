@@ -73,6 +73,7 @@ public class MainRenderer extends GamePageClass {
     private float animationMillis;
     private boolean simplePolygonVisible;
 
+
     public MainRenderer() {
 
         KeyListener keyListener = new KeyListener("V", new Function<String, Void>() {
@@ -108,8 +109,11 @@ public class MainRenderer extends GamePageClass {
         two = new SimplePolygon(this::redraw, true, 0, this);
         keyboardPolygon = new Polygon(this::redrawKeyboardPolygon, true, 0, this);
 
-        shape = new Shape("ponchik/ponchik.obj", "ponchik/albedo.png", this);
-        shape.addNormalMap("ponchik/normal.png");
+        //shape = new Shape("ponchik/ponchik.obj", "ponchik/albedo.png", this);
+        //shape.addNormalMap("ponchik/normal.png");
+
+        shape = new Shape("Body.obj", "Tank_BaseColor.png", this);
+        shape.addNormalMap("Tank_Normal.png");
 
         skyBox = new SkyBox("skybox/", "jpg", this);
 
@@ -192,6 +196,11 @@ public class MainRenderer extends GamePageClass {
         audioPlayer = CoreRenderer.engine.getPlatformBridge().getAudioPlayer();
         audioPlayer.playMusic("test.mp3", false);
 
+        Debugger.debuggerInit();
+        for (int i = 0; i < 13; i++) {
+            Debugger.addDebugValueFloat(0, 10, String.valueOf(i));
+        }
+
     }
 
     @Override
@@ -228,7 +237,9 @@ public class MainRenderer extends GamePageClass {
         material.apply();
         camera.apply();
         matrix = Matrix.resetTranslateMatrix(matrix);
+        //gl.glDisable(glc.GL_CULL_FACE());
         Matrix.applyMatrix(matrix);
+        Matrix.scaleM(matrix, 0, 0.2f, 0.2f, 0.2f);
         Matrix.rotateM(matrix, 0, rotationDegrees, 0, 1, 1);
         Matrix.applyMatrix(matrix);
         shape.prepareAndDraw();
