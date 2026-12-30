@@ -109,11 +109,11 @@ public class MainRenderer extends GamePageClass {
         two = new SimplePolygon(this::redraw, true, 0, this);
         keyboardPolygon = new Polygon(this::redrawKeyboardPolygon, true, 0, this);
 
-        shape = new Shape("ponchik/ponchik.obj", "ponchik/albedo.png", this);
+       /* shape = new Shape("ponchik/ponchik.obj", "ponchik/albedo.png", this);
         shape.addNormalMap("ponchik/normal.png");
-
-        // shape = new Shape("Body.obj", "Tank_BaseColor.png", this);
-        //shape.addNormalMap("Tank_Normal.png");
+*/
+         shape = new Shape("Body.obj", "Tank_BaseColor.png", this);
+        shape.addNormalMap("Tank_Normal.png");
 
         skyBox = new SkyBox("skybox/", "jpg", this);
 
