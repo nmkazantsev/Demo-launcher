@@ -10,7 +10,7 @@ public class Main {
         LauncherParams launcherParams = new LauncherParams()
                 .setFullScreen(false)
                 .setDebug(true)
-                .setUseBSOD(true)
+                .setUseBSOD(false)
                 .setStartPage(unused -> new MainRenderer());
         DesktopLauncher desktopLauncher = new DesktopLauncher(launcherParams);
         desktopLauncher.run();

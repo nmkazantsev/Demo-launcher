@@ -4,6 +4,7 @@ build/
 !**/src/main/**/build/
 !**/src/test/**/build/
 .kotlin
+crashes
 
 ### IntelliJ IDEA ###
 .idea/
